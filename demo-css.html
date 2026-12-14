@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Demo — Responsive Grid, Flexbox &amp; Custom Properties</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --card-bg: #ffffff;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --ink: #0f172a;
+      --muted: #475569;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink);
+      padding: 2rem 1rem;
+      line-height: 1.6;
+    }
+
+    .wrap { max-width: 960px; margin: 0 auto; }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .feature-card h2 { margin-top: 0; font-size: 1.15rem; color: var(--accent); }
+    .feature-card p { color: var(--muted); margin-bottom: 0; }
+
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="index.html">← Back to ePortfolio</a></p>
+    <div class="bar">
+      <div>
+        <h1 style="margin:0 0 0.25rem;">CSS Grid, Flexbox &amp; Custom Properties</h1>
+        <p style="margin:0;color:var(--muted);">Resize the browser window to watch the layout adapt across desktop, tablet, and mobile breakpoints.</p>
+      </div>
+      <span class="pill">Responsive CSS3</span>
+    </div>
+
+    <div class="grid">
+      <article class="feature-card">
+        <h2>1. CSS Custom Properties</h2>
+        <p>Centralized design tokens defined in <code>:root</code> (such as <code>--accent</code> and <code>--radius</code>) keep colours and spacing consistent and easy to maintain.</p>
+      </article>
+      <article class="feature-card">
+        <h2>2. CSS Grid Columns</h2>
+        <p>Three equal columns on wide screens step down automatically via <code>@media</code> queries to two columns on tablets and one column on mobile devices.</p>
+      </article>
+      <article class="feature-card">
+        <h2>3. Flexbox Alignment</h2>
+        <p>Flex containers align the header bar and equalize card heights cleanly regardless of varying paragraph lengths, paired with smooth hover transitions.</p>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

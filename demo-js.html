@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Demo — Interactive Expense &amp; Task Tracker</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #0f172a; background: #f8fafc; line-height: 1.6; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+    form { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    input { flex: 1 1 180px; padding: 0.55rem; border: 1px solid #94a3b8; border-radius: 6px; font: inherit; }
+    button { padding: 0.55rem 1rem; border: 0; border-radius: 6px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #64748b; }
+    button.secondary:hover { background: #475569; }
+    button.danger { background: #dc2626; padding: 0.3rem 0.65rem; font-size: 0.85rem; }
+    button.danger:hover { background: #b91c1c; }
+    .error { color: #b91c1c; font-size: 0.9rem; margin: 0.5rem 0 0; min-height: 1.3em; }
+    ul { list-style: none; padding: 0; margin: 1rem 0 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+    li:last-child { border-bottom: none; }
+    .total { font-size: 1.15rem; font-weight: 700; margin-top: 0.75rem; }
+    .empty-state { color: #64748b; font-style: italic; padding: 0.5rem 0; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">← Back to ePortfolio</a></p>
+  <h1>JavaScript DOM, State &amp; Storage Demo</h1>
+  <p>Add project or study expenses below. JavaScript validates your inputs, updates the DOM dynamically, calculates the running total, and persists state in <code>localStorage</code> across page reloads.</p>
+
+  <div class="panel">
+    <form id="item-form" novalidate>
+      <input id="item-title" type="text" placeholder="Item (e.g. Cloud Hosting)" aria-label="Item name" />
+      <input id="item-cost" type="number" step="0.01" min="0" placeholder="Cost (£)" aria-label="Item cost" />
+      <button type="submit">Add Item</button>
+      <button type="button" id="clear-btn" class="secondary">Clear All</button>
+    </form>
+    <p id="error-msg" class="error" role="alert"></p>
+    <p class="total">Total: £<span id="total-amount">0.00</span></p>
+    <ul id="item-list"></ul>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "cet138_js_demo_items";
+    const form = document.getElementById("item-form");
+    const titleInput = document.getElementById("item-title");
+    const costInput = document.getElementById("item-cost");
+    const listEl = document.getElementById("item-list");
+    const totalEl = document.getElementById("total-amount");
+    const errorEl = document.getElementById("error-msg");
+    const clearBtn = document.getElementById("clear-btn");
+
+    // Seed with two helpful sample entries if storage has never been initialized
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (items === null) {
+      items = [
+        { title: "Domain Registration (.co.uk)", cost: 8.99 },
+        { title: "Web Hosting Plan", cost: 12.50 }
+      ];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function saveAndRender() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      render();
+    }
+
+    function render() {
+      listEl.textContent = "";
+      let sum = 0;
+
+      if (items.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "empty-state";
+        empty.textContent = "No items added yet. Use the form above to add one.";
+        listEl.appendChild(empty);
+        totalEl.textContent = "0.00";
+        return;
+      }
+
+      items.forEach((item, index) => {
+        sum += Number(item.cost);
+
+        const li = document.createElement("li");
+        const span = document.createElement("span");
+        span.textContent = `${item.title} — £${Number(item.cost).toFixed(2)}`;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "Remove";
+        delBtn.addEventListener("click", () => {
+          items.splice(index, 1);
+          saveAndRender();
+        });
+
+        li.appendChild(span);
+        li.appendChild(delBtn);
+        listEl.appendChild(li);
+      });
+
+      totalEl.textContent = sum.toFixed(2);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = titleInput.value.trim();
+      const cost = parseFloat(costInput.value);
+
+      if (!title) {
+        errorEl.textContent = "Please enter an item description.";
+        titleInput.focus();
+        return;
+      }
+      if (Number.isNaN(cost) || cost < 0) {
+        errorEl.textContent = "Please enter a valid cost (0 or higher).";
+        costInput.focus();
+        return;
+      }
+
+      errorEl.textContent = "";
+      items.push({ title, cost });
+      titleInput.value = "";
+      costInput.value = "";
+      titleInput.focus();
+      saveAndRender();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      items = [];
+      errorEl.textContent = "";
+      saveAndRender();
+    });
+
+    render();
+  </script>
+</body>
+</html>

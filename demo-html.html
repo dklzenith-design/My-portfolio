@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Demo — Semantic Structure &amp; Accessible Form</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1e293b; }
+    header, main, footer, section { margin-bottom: 1.75rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.65rem; text-align: left; }
+    th { background: #f1f5f9; }
+    fieldset { border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.15rem 1.25rem; }
+    legend { font-weight: 700; padding: 0 0.4rem; }
+    .field { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem; border: 1px solid #94a3b8; border-radius: 6px; font: inherit; }
+    button { background: #1d4ed8; color: #fff; border: 0; padding: 0.65rem 1.2rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1e3a8a; }
+    .notice { background: #eff6ff; border-left: 4px solid #1d4ed8; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="index.html">← Back to ePortfolio</a></p>
+    <h1>Semantic HTML5 &amp; Accessible Form Demo</h1>
+    <p>Demonstrates landmark elements (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>), structured tabular data, explicit form labels, and native HTML5 constraint validation.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="stack-table-heading">
+      <h2 id="stack-table-heading">Core Web Layer Responsibilities</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Layer</th>
+            <th scope="col">Primary Role</th>
+            <th scope="col">Example Technologies</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Presentation</th>
+            <td>Structure, accessibility, and visual styling</td>
+            <td>HTML5, CSS3, Bootstrap</td>
+          </tr>
+          <tr>
+            <th scope="row">Client Logic</th>
+            <td>Interactivity, DOM updates, client checks</td>
+            <td>JavaScript (ES6+)</td>
+          </tr>
+          <tr>
+            <th scope="row">Server &amp; Data</th>
+            <td>Routing, auth, business logic, persistence</td>
+            <td>Node.js / Python / SQL</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Project Enquiry Form (Native HTML5 Validation)</h2>
+      <div class="notice">
+        <strong>Try it:</strong> Click <em>Test Validation &amp; Submit</em> with empty fields or an invalid email address to see native browser validation in action without any JavaScript.
+      </div>
+      <form action="#form-heading" method="get">
+        <fieldset>
+          <legend>Applicant / Project Details</legend>
+          <div class="field">
+            <label for="full-name">Full Name *</label>
+            <input id="full-name" name="fullName" type="text" required minlength="2" placeholder="e.g. Alex Taylor" />
+          </div>
+          <div class="field">
+            <label for="email-addr">Email Address *</label>
+            <input id="email-addr" name="email" type="email" required placeholder="name@example.com" />
+          </div>
+          <div class="field">
+            <label for="topic-select">Focus Area</label>
+            <select id="topic-select" name="topic">
+              <option value="frontend">Frontend UI &amp; Accessibility</option>
+              <option value="fullstack">Full Stack Web Application</option>
+              <option value="api">API &amp; Database Integration</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message-box">Project Brief *</label>
+            <textarea id="message-box" name="message" rows="3" required minlength="10" placeholder="Enter at least 10 characters..."></textarea>
+          </div>
+          <button type="submit">Test Validation &amp; Submit</button>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p><small>CET138 Full Stack Development — HTML5 Demonstration Page</small></p>
+  </footer>
+</body>
+</html>

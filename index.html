@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junior Full Stack Developer ePortfolio — CET138</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">CET138 Full Stack Development • Assignment 1</p>
+        <h1>Graduate Full Stack Developer ePortfolio</h1>
+        <p class="subtitle">
+          Architectural understanding, practical reflections, and working interactive examples across the modern web stack.
+        </p>
+      </div>
+      <nav class="top-nav" aria-label="Portfolio sections">
+        <a href="#fullstack">1. Full Stack</a>
+        <a href="#html">2. HTML</a>
+        <a href="#css">3. CSS</a>
+        <a href="#bootstrap">4. Bootstrap</a>
+        <a href="#javascript">5. JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1 -->
+    <section id="fullstack" class="card">
+      <span class="section-tag">Section 01</span>
+      <h2>What is Full Stack Development?</h2>
+      <p>
+        Full stack development is the end-to-end engineering of a web application—spanning what a user sees and interacts with in their browser all the way through server-side logic, API communication, and persistent database storage. Rather than treating the interface and the server as isolated worlds, a full stack developer understands how data flows, validates, and transforms across every layer of the stack.
+      </p>
+      <p>
+        A modern dynamic web application is organized into three interconnected layers:
+      </p>
+      <ul class="clean-list">
+        <li><strong>Frontend (Client Side):</strong> Built with HTML, CSS, and JavaScript (plus UI frameworks like Bootstrap). It handles layout, responsive design, accessibility, client-side validation, and immediate visual feedback in the browser.</li>
+        <li><strong>Backend (Server Side):</strong> Handles routing, authentication, authorization, business rules, and API endpoints. Because client-side inputs can always be bypassed, the server enforces security and data integrity before anything is saved.</li>
+        <li><strong>Database &amp; Storage Layer:</strong> Stores application state persistently (user profiles, records, transactions) using relational (SQL) or document (NoSQL) databases and retrieves it efficiently via structured queries.</li>
+      </ul>
+      <p>
+        These layers communicate through the <strong>HTTP request–response cycle</strong>, commonly exchanging structured JSON payloads over RESTful APIs. Understanding how a frontend form shapes an HTTP request—and how server status codes and responses update the browser UI—is what enables a developer to diagnose issues and build cohesive features from scratch.
+      </p>
+      <div class="demo-box">
+        <div>
+          <strong>Demonstration / Evidence:</strong> End-to-End Request–Response Architecture Flow (below) &amp; Live Layered Demos in Sections 2–5.
+        </div>
+        <pre class="flow-diagram"><code>[1. Browser UI: HTML / CSS / JavaScript]
+       │  User submits action (HTTP POST + JSON payload)
+       ▼
+[2. Web Server / API Layer]
+       │  Authenticates session, validates input, runs business logic
+       ▼
+[3. Database Layer]
+       │  Executes query, persists or fetches structured data
+       ▼
+[4. Web Server / API Layer] ──► Returns HTTP Status (e.g., 200 OK / 201 Created) + JSON
+       ▼
+[5. Browser UI] ──────────────► JavaScript updates DOM &amp; displays confirmation</code></pre>
+        <p class="small-note">
+          <strong>What this demonstrates:</strong> Illustrates how presentation, business logic, and data persistence coordinate across the HTTP lifecycle rather than operating in isolation.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="html" class="card">
+      <span class="section-tag">Section 02</span>
+      <h2>HTML (HyperText Markup Language)</h2>
+      <p>
+        HTML provides the structural foundation and semantic meaning of every web page. Writing clean, semantic HTML ensures that content is properly understood by browsers, search engines, and assistive technologies such as screen readers, while keeping code readable and maintainable for development teams.
+      </p>
+      <p>
+        Key principles applied in my markup include:
+      </p>
+      <ul class="clean-list">
+        <li><strong>Semantic Landmark Elements:</strong> Using <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code> instead of generic <code>&lt;div&gt;</code> containers so document hierarchy is meaningful.</li>
+        <li><strong>Accessible Data Tables:</strong> Structuring tabular comparisons with <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, and explicit <code>&lt;th scope="col"&gt;</code> / <code>&lt;th scope="row"&gt;</code> headers.</li>
+        <li><strong>Form Accessibility &amp; Native Validation:</strong> Pairing every form control with a matching <code>&lt;label for="..."&gt;</code>, grouping related fields in <code>&lt;fieldset&gt;</code> elements, and leveraging built-in HTML5 constraint attributes (<code>required</code>, <code>type="email"</code>, <code>minlength</code>).</li>
+      </ul>
+      <div class="demo-box">
+        <div>
+          <strong>Working Example:</strong> <a class="demo-link" href="demo-html.html" target="_blank">Open Working HTML5 Semantic Structure &amp; Form Demo (demo-html.html)</a>
+        </div>
+        <p class="small-note">
+          <strong>How it works &amp; what it demonstrates:</strong> Renders a semantic course/project inquiry page featuring landmark regions, an accessible comparison table, and an interactive form with native HTML5 validation that prevents invalid submissions before any JavaScript runs.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="css" class="card">
+      <span class="section-tag">Section 03</span>
+      <h2>CSS (Cascading Style Sheets)</h2>
+      <p>
+        CSS controls the visual presentation, typography, spacing, and multi-device responsiveness of a web application. Well-structured CSS creates clear visual hierarchy while avoiding brittle overrides and specificity conflicts.
+      </p>
+      <p>
+        Core layout and styling techniques demonstrated in my work include:
+      </p>
+      <ul class="clean-list">
+        <li><strong>The Box Model &amp; <code>box-sizing: border-box</code>:</strong> Ensuring padding and borders are included within declared element widths so multi-column layouts remain predictable.</li>
+        <li><strong>Flexbox &amp; CSS Grid:</strong> Using <strong>Flexbox</strong> for one-dimensional alignment (navigation bars, headers, card internals) and <strong>CSS Grid</strong> for two-dimensional responsive card layouts.</li>
+        <li><strong>CSS Custom Properties &amp; Media Queries:</strong> Defining reusable design tokens in <code>:root</code> (colours, radii, spacing) alongside <code>@media</code> breakpoints so layouts adapt smoothly across desktop, tablet, and mobile screens.</li>
+      </ul>
+      <div class="demo-box">
+        <div>
+          <strong>Working Example:</strong> <a class="demo-link" href="demo-css.html" target="_blank">Open Working CSS Grid, Flexbox &amp; Custom Properties Demo (demo-css.html)</a>
+        </div>
+        <p class="small-note">
+          <strong>How it works &amp; what it demonstrates:</strong> Uses CSS custom properties, Flexbox header alignment, hover transitions, and a responsive CSS Grid that automatically shifts from 3 columns on desktop to 2 columns on tablet and 1 column on mobile when the viewport is resized.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="bootstrap" class="card">
+      <span class="section-tag">Section 04</span>
+      <h2>Bootstrap Framework</h2>
+      <p>
+        Bootstrap is a mobile-first front-end framework that accelerates UI development through a 12-column responsive grid system, utility classes, and pre-built accessible JavaScript components. In real-world junior developer workflows, frameworks like Bootstrap enable teams to prototype and ship consistent interfaces rapidly without reinventing common UI patterns.
+      </p>
+      <p>
+        Understanding foundational HTML and CSS makes Bootstrap far more effective: instead of blindly copying snippets, you understand how responsive column classes (<code>col-md-6</code>, <code>col-lg-4</code>), spacing utilities (<code>py-5</code>, <code>g-4</code>), and data-attribute triggers work under the hood.
+      </p>
+      <div class="demo-box">
+        <div>
+          <strong>Working Example:</strong> <a class="demo-link" href="demo-bootstrap.html" target="_blank">Open Working Bootstrap 5 Navbar, Grid &amp; Modal Demo (demo-bootstrap.html)</a>
+        </div>
+        <p class="small-note">
+          <strong>How it works &amp; what it demonstrates:</strong> Demonstrates a responsive collapsible navigation bar, a 12-column card grid, contextual alerts and badges, and an interactive modal dialog powered by Bootstrap 5's CSS and JS bundle.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="javascript" class="card">
+      <span class="section-tag">Section 05</span>
+      <h2>JavaScript</h2>
+      <p>
+        JavaScript brings dynamic behavior to static HTML and CSS pages. On the client side, it listens for user events, validates input in real time, manages application state, updates the <strong>Document Object Model (DOM)</strong> dynamically, and persists data locally or communicates asynchronously with backend APIs.
+      </p>
+      <p>
+        In my implementation, I focus on clean state-driven rendering: storing items in a structured array, validating user input with helpful feedback messages, safely creating DOM nodes via <code>document.createElement</code> and <code>textContent</code> (preventing HTML injection), and synchronizing state with <code>localStorage</code>.
+      </p>
+      <div class="demo-box">
+        <div>
+          <strong>Working Example:</strong> <a class="demo-link" href="demo-js.html" target="_blank">Open Working JavaScript Interactive Expense &amp; Task Tracker (demo-js.html)</a>
+        </div>
+        <p class="small-note">
+          <strong>How it works &amp; what it demonstrates:</strong> Captures form submissions via <code>addEventListener</code>, validates text and numeric inputs, dynamically renders list items and calculates a running total in the DOM, allows individual item deletion, and saves data in <code>localStorage</code> across page reloads.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CET138 Full Stack Development — Assignment 1 ePortfolio</p>
+    </div>
+  </footer>
+</body>
+</html>
